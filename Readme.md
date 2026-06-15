@@ -1,3 +1,7 @@
+# ⚡ SportsPulse
+
+Event-driven investment signals powered by AI. Enter a sporting event result, get instant stock signals based on sponsor relationships and historical price patterns.
+
 ---
 
 ## How the Agent Works
@@ -30,7 +34,7 @@ Every signal report is embedded using sentence-transformers (384 dimensions) and
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - Agent: Google Gemini 2.5 Flash
 - Database: MongoDB Atlas (vector search + document store)
@@ -43,28 +47,27 @@ Every signal report is embedded using sentence-transformers (384 dimensions) and
 
 ## Running Locally
 
-**1. Clone the repo**
+1. Clone the repo
 
 git clone https://github.com/MadhavThankasala/sportsPulse.git
 cd sportsPulse
 
-**2. Install dependencies**
+2. Install dependencies
 
 pip install pymongo yfinance flask google-genai sentence-transformers python-dotenv
 
-**3. Set up environment variables**
-Create a .env file:
+3. Set up environment variables — create a .env file:
 
 MONGODB_URI=your_mongodb_atlas_connection_string
 DB_NAME=sportspulse
 GOOGLE_API_KEY=your_gemini_api_key
 
-**4. Seed the database**
+4. Seed the database
 
 PYTHONPATH=. python data/seed_sponsors.py
 PYTHONPATH=. python data/historical_patterns.py
 
-**5. Run the app**
+5. Run the app
 
 PYTHONPATH=. python app.py
 
@@ -75,17 +78,13 @@ Visit http://localhost:5000
 ## Project Structure
 
 sportspulse/
-├── agents/
-│   └── signal_agent.py      # Gemini agent with tool definitions
-├── data/
-│   ├── seed_sponsors.py     # MongoDB knowledge graph seeding
-│   └── historical_patterns.py # Historical price data ingestion
-├── utils/
-│   ├── db.py                # MongoDB connection
-│   └── vector_search.py     # Embedding + semantic search
-├── templates/
-│   └── index.html           # Flask UI
-└── app.py                   # Flask routes
+agents/signal_agent.py - Gemini agent with tool definitions
+data/seed_sponsors.py - MongoDB knowledge graph seeding
+data/historical_patterns.py - Historical price data ingestion
+utils/db.py - MongoDB connection
+utils/vector_search.py - Embedding and semantic search
+templates/index.html - Flask UI
+app.py - Flask routes
 
 ---
 
@@ -102,6 +101,4 @@ sportspulse/
 
 SportsPulse is a research and educational tool. It does not constitute financial advice. Always do your own research before making investment decisions.
 
----
-
-Built for the Rapid Agent Hackathon (https://rapid-agent.devpost.com) · MongoDB Track
+Built for the Rapid Agent Hackathon https://rapid-agent.devpost.com - MongoDB Track
